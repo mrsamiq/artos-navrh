@@ -8,7 +8,7 @@
         var pokoj = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var kontext = platno.getContext('2d');
         var hviezdy = [];
-        var logo = {};
+        var prekazky = [];
         var prelet = null;
         var w = 0;
         var h = 0;
@@ -16,13 +16,17 @@
 
         function rozmer() {
             var r = uvod.getBoundingClientRect();
-            var o = uvod.querySelector('.uvod-obsah').getBoundingClientRect();
             w = Math.round(r.width);
             h = Math.round(r.height);
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             platno.width = Math.round(w * dpr);
             platno.height = Math.round(h * dpr);
-            logo = { x1: o.left - r.left - 40, x2: o.right - r.left + 40, y1: o.top - r.top - 40, y2: o.bottom - r.top + 40 };
+            prekazky = [['.uvod-obsah', 34], ['.dole', 16]].map(function (p) {
+                var o = uvod.querySelector(p[0]).getBoundingClientRect();
+                return { x1: o.left - r.left - p[1], x2: o.right - r.left + p[1], y1: o.top - r.top - p[1], y2: o.bottom - r.top + p[1] };
+            });
+            var menu = document.querySelector('.menu').getBoundingClientRect();
+            prekazky.push({ x1: menu.left - 16, x2: menu.right + 16, y1: 0, y2: menu.height + 2 * menu.top + 6 });
             var zrno = 1876;
             function nahoda() {
                 zrno = zrno * 16807 % 2147483647;
@@ -34,34 +38,37 @@
                 var x = nahoda() * w;
                 var y = nahoda() * h;
                 var jas = Math.pow(nahoda(), 3);
-                if (y < 64 || vLogu(x, y) || Math.abs(x - w / 2) < 40 && y > h - 90) {
+                if (y < 64 || vPrekazke(x, y)) {
                     continue;
                 }
                 hviezdy.push({ x: x, y: y, r: 0.45 + jas * 0.6, a: (0.14 + jas * 0.5) * Math.min(1, (h - y) / (h * 0.25)) });
             }
         }
 
-        function vLogu(x, y) {
-            return x > logo.x1 && x < logo.x2 && y > logo.y1 && y < logo.y2;
+        function vPrekazke(x, y) {
+            return prekazky.some(function (p) {
+                return x > p.x1 && x < p.x2 && y > p.y1 && y < p.y2;
+            });
         }
 
         function draha() {
-            var dlzka = Math.min(620, Math.max(260, w * 0.42));
-            var uhol = 0.36;
-            for (var pokus = 0; pokus < 60; pokus++) {
-                var x = w * (-0.08 + Math.random() * 0.85);
-                var y = h * (0.1 + Math.random() * 0.62);
+            for (var pokus = 0; pokus < 200; pokus++) {
+                var sklon = 0.14 + Math.random() * 0.28;
+                var vyska = h * (Math.random() * 1.1 - 0.25);
+                var x = vyska < 0 ? -vyska / sklon : 0;
+                var y = Math.max(0, vyska);
+                var koniec = vyska + w * sklon;
+                if (x > w * 0.4 || koniec > h * 0.94) {
+                    continue;
+                }
                 var volna = true;
-                for (var i = 0; i <= 24; i++) {
-                    var bx = x + Math.cos(uhol) * dlzka * i / 24;
-                    var by = y + Math.sin(uhol) * dlzka * i / 24;
-                    if (vLogu(bx, by) || by > h * 0.88) {
-                        volna = false;
-                        break;
-                    }
+                for (var i = 0; i <= 80 && volna; i++) {
+                    var bx = x + (w - x) * i / 80;
+                    volna = !vPrekazke(bx, vyska + bx * sklon);
                 }
                 if (volna) {
-                    return { x: x, y: y, dx: Math.cos(uhol), dy: Math.sin(uhol), dlzka: dlzka, zaciatok: performance.now(), trvanie: 1150 + Math.random() * 350 };
+                    var dlzka = Math.sqrt(Math.pow(w - x, 2) + Math.pow(koniec - y, 2));
+                    return { x: x, y: y, dx: (w - x) / dlzka, dy: (koniec - y) / dlzka, dlzka: dlzka, cesta: -20, cas: 0 };
                 }
             }
             return null;
@@ -81,24 +88,23 @@
         }
 
         function kresliStopu(cas) {
-            var t = Math.max(0, (cas - prelet.zaciatok) / prelet.trvanie);
+            var chvost = Math.max(150, w * 0.22);
+            prelet.cesta += (prelet.cas ? Math.min(50, cas - prelet.cas) : 0) / 1000 * (90 + w * 0.13);
+            prelet.cas = cas;
             kresliHviezdy();
-            if (t >= 1) {
+            if (prelet.cesta > prelet.dlzka + chvost + 20) {
                 prelet = null;
                 dalsia();
                 return;
             }
-            var cesta = 1 - Math.pow(1 - t, 1.6);
-            var chvost = prelet.dlzka * 0.5 * Math.min(1, t / 0.35);
-            var jas = Math.min(1, t / 0.18) * Math.min(1, (1 - t) / 0.45);
-            var hx = prelet.x + prelet.dx * prelet.dlzka * cesta;
-            var hy = prelet.y + prelet.dy * prelet.dlzka * cesta;
+            var hx = prelet.x + prelet.dx * prelet.cesta;
+            var hy = prelet.y + prelet.dy * prelet.cesta;
             var kx = hx - prelet.dx * chvost;
             var ky = hy - prelet.dy * chvost;
             var stopa = kontext.createLinearGradient(kx, ky, hx, hy);
             stopa.addColorStop(0, 'rgba(150, 200, 245, 0)');
-            stopa.addColorStop(0.6, 'rgba(176, 214, 248, ' + (0.22 * jas).toFixed(3) + ')');
-            stopa.addColorStop(1, 'rgba(244, 250, 255, ' + (0.95 * jas).toFixed(3) + ')');
+            stopa.addColorStop(0.6, 'rgba(176, 214, 248, 0.2)');
+            stopa.addColorStop(1, 'rgba(244, 250, 255, 0.9)');
             kontext.fillStyle = stopa;
             kontext.beginPath();
             kontext.moveTo(kx, ky);
@@ -112,7 +118,7 @@
             kontext.rotate(Math.atan2(prelet.dy, prelet.dx));
             kontext.scale(5, 1);
             var ziara = kontext.createRadialGradient(0, 0, 0, 0, 0, 4);
-            ziara.addColorStop(0, 'rgba(206, 230, 255, ' + (0.34 * jas).toFixed(3) + ')');
+            ziara.addColorStop(0, 'rgba(206, 230, 255, 0.3)');
             ziara.addColorStop(1, 'rgba(160, 205, 245, 0)');
             kontext.fillStyle = ziara;
             kontext.fillRect(-4, -4, 5, 8);
@@ -134,7 +140,7 @@
         }
 
         function dalsia() {
-            setTimeout(vypusti, 3800 + Math.random() * 3200);
+            setTimeout(vypusti, 5000 + Math.random() * 4000);
         }
 
         rozmer();
