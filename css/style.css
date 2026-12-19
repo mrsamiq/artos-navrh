@@ -1,0 +1,482 @@
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(../fonts/outfit-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(../fonts/outfit-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --noc: #07121E;
+    --atrament: #0F2941;
+    --biela: #EEF3F8;
+    --tlmena: rgba(238, 243, 248, .6);
+    --ciara: rgba(238, 243, 248, .12);
+    --modra: #00A3D6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Outfit', 'Segoe UI', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--biela);
+    background: var(--noc);
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--modra);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.obal {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 clamp(22px, 4.5vw, 56px);
+}
+
+.hlavicka {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    transition: background .3s, border-color .3s;
+    border-bottom: 1px solid transparent;
+}
+
+.hlavicka.je-posunuta {
+    background: rgba(7, 18, 30, .82);
+    border-bottom-color: var(--ciara);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.hlavicka .obal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+}
+
+.hlavicka-logo {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+}
+
+.je-posunuta .hlavicka-logo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hlavicka-logo img {
+    width: auto;
+    height: 40px;
+}
+
+.menu {
+    display: flex;
+    gap: 36px;
+    margin-left: auto;
+}
+
+.menu a {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--tlmena);
+    transition: color .2s;
+}
+
+.menu a:hover {
+    color: var(--biela);
+}
+
+.uvod {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 120px 24px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 75% 65% at 50% 44%, #12304F 0%, #0C2138 48%, var(--noc) 100%);
+}
+
+.bodky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.uvod-obsah {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -2vh;
+}
+
+.logo {
+    margin: 0;
+}
+
+.logo img {
+    width: clamp(190px, 19vw, 260px);
+    height: auto;
+}
+
+.slogan {
+    margin: 26px 0 0;
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 300;
+    letter-spacing: .14em;
+    color: var(--tlmena);
+}
+
+.dole {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    color: var(--tlmena);
+}
+
+.dole svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.artos {
+    padding: clamp(120px, 20vh, 220px) 0 clamp(100px, 14vh, 160px);
+}
+
+.veta {
+    max-width: 15.5em;
+    margin: 0;
+    font-size: clamp(34px, 5.4vw, 74px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+}
+
+.js .slovo {
+    opacity: .16;
+}
+
+.artos-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px clamp(32px, 5vw, 72px);
+    max-width: 760px;
+    margin: clamp(56px, 8vw, 96px) 0 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid var(--ciara);
+}
+
+.artos-text p {
+    margin: 0;
+    font-size: 19px;
+    color: var(--tlmena);
+}
+
+.nadpis {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--biela);
+}
+
+.projekty {
+    padding: clamp(80px, 12vh, 140px) 0;
+}
+
+.projekty .obal {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.projekty .nadpis {
+    position: sticky;
+    top: 40vh;
+}
+
+.projekty-zoznam {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--ciara);
+}
+
+.projekty-zoznam li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(26px, 3.4vw, 40px) 0;
+    border-top: 1px solid var(--ciara);
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -.015em;
+    color: rgba(238, 243, 248, .5);
+    transition: color .4s;
+}
+
+.projekty-zoznam li.je-aktivny {
+    color: var(--biela);
+}
+
+.projekty-zoznam svg {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.partneri {
+    padding: clamp(80px, 12vh, 140px) 0;
+}
+
+.partneri-zoznam {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: clamp(40px, 6vw, 72px) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ciara);
+    border-bottom: 1px solid var(--ciara);
+}
+
+.partneri-zoznam li + li {
+    border-left: 1px solid var(--ciara);
+}
+
+.partneri-zoznam a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    height: 100%;
+    padding: clamp(44px, 6vw, 72px) 20px;
+    text-decoration: none;
+}
+
+.partneri-zoznam img {
+    height: 56px;
+    max-width: 80%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: .86;
+    transition: opacity .25s;
+}
+
+.partneri-zoznam a:hover img {
+    opacity: 1;
+}
+
+.logo-gaya {
+    width: 137px;
+}
+
+.logo-netspace {
+    width: 167px;
+}
+
+.logo-nuo {
+    width: 105px;
+}
+
+.domena {
+    font-size: 15px;
+    letter-spacing: .04em;
+    color: var(--tlmena);
+    transition: color .25s;
+}
+
+.partneri-zoznam a:hover .domena {
+    color: var(--biela);
+}
+
+.kontakt {
+    padding: clamp(80px, 12vh, 140px) 0 clamp(96px, 14vh, 160px);
+}
+
+.email {
+    display: inline-block;
+    margin-top: clamp(28px, 4vw, 48px);
+    font-size: clamp(30px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 8px;
+    transition: color .2s;
+}
+
+.email:hover {
+    color: var(--modra);
+}
+
+.kontakt-udaje {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 24px clamp(48px, 8vw, 120px);
+    margin-top: clamp(48px, 6vw, 72px);
+}
+
+.kontakt-udaje p {
+    margin: 0;
+    font-size: 17px;
+    color: var(--tlmena);
+}
+
+.paticka {
+    border-top: 1px solid var(--ciara);
+}
+
+.paticka .obal {
+    padding-top: 28px;
+    padding-bottom: 28px;
+}
+
+.paticka p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--tlmena);
+}
+
+@media (max-width: 860px) {
+    .projekty .obal {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .projekty .nadpis {
+        position: static;
+    }
+
+    .artos-text {
+        grid-template-columns: 1fr;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .hlavicka .obal {
+        height: 64px;
+    }
+
+    .hlavicka-logo img {
+        height: 34px;
+    }
+
+    .menu {
+        gap: 20px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .partneri-zoznam {
+        grid-template-columns: 1fr;
+    }
+
+    .partneri-zoznam li + li {
+        border-top: 1px solid var(--ciara);
+        border-left: 0;
+    }
+
+    .partneri-zoznam a {
+        padding: 40px 20px;
+    }
+
+    .kontakt-udaje {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .menu {
+        gap: 16px;
+    }
+
+    .hlavicka:not(.je-posunuta) .hlavicka-logo {
+        display: none;
+    }
+
+    .je-posunuta .menu a:first-child {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
