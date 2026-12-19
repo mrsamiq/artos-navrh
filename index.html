@@ -7,30 +7,18 @@
     <title>ARTOS</title>
     <meta name="description" content="Spájame regionálnych telekomunikačných operátorov do väčšieho celku.">
     <link rel="canonical" href="https://www.artos.sk/">
-    <meta name="theme-color" content="#07121E">
+    <meta name="theme-color" content="#0F2941">
     <link rel="icon" href="img/favicon.svg?v=d14ea4b8" type="image/svg+xml">
+    <link rel="preload" href="img/pozadie.jpg" as="image">
     <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/outfit-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=d7c24996">
+    <link rel="stylesheet" href="css/style.css?v=687a2205">
     <script>document.documentElement.className += ' js';</script>
-    <script src="js/main.js?v=3bd20914" defer></script>
+    <script src="js/main.js?v=32febb4e" defer></script>
 </head>
 <body>
-<header class="hlavicka">
-    <div class="obal">
-        <a class="hlavicka-logo" href="#uvod"><img src="img/artos-napis-biely.svg" alt="ARTOS" width="115" height="17"></a>
-        <nav class="menu" aria-label="Menu">
-            <a href="#kto-sme">Kto sme</a>
-            <a href="#projekty">Projekty</a>
-            <a href="#partneri">Partneri</a>
-            <a href="#kontakt">Kontakt</a>
-        </nav>
-    </div>
-</header>
-
 <main>
-    <section class="uvod" id="uvod">
-        <canvas class="obloha" aria-hidden="true"></canvas>
+    <section class="uvod">
         <div class="uvod-obsah">
             <h1 class="logo"><img src="img/artos-logo-biele.svg" alt="ARTOS" width="250" height="160"></h1>
             <p class="slogan">spojenie najlepších</p>
@@ -48,7 +36,8 @@
         </div>
     </section>
 
-    <section class="projekty" id="projekty">
+    <div class="tmave">
+    <section class="projekty">
         <div class="obal">
             <h2 class="nadpis">Spoločné projekty</h2>
             <ul class="projekty-zoznam">
@@ -62,7 +51,7 @@
         </div>
     </section>
 
-    <section class="partneri" id="partneri">
+    <section class="partneri">
         <div class="obal">
             <h2 class="nadpis">Partneri</h2>
             <ul class="partneri-zoznam">
@@ -73,8 +62,9 @@
             </ul>
         </div>
     </section>
+    </div>
 
-    <section class="kontakt" id="kontakt">
+    <section class="kontakt">
         <div class="obal">
             <h2 class="nadpis">Kontakt</h2>
             <a class="email" href="mailto:office@artos.sk">office@artos.sk</a>

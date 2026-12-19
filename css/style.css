@@ -17,8 +17,10 @@
 }
 
 :root {
-    --noc: #07121E;
+    --noc: #081B2C;
     --atrament: #0F2941;
+    --papier: #EBECEC;
+    --text: #5B5B5B;
     --biela: #EEF3F8;
     --tlmena: rgba(238, 243, 248, .6);
     --ciara: rgba(238, 243, 248, .12);
@@ -41,15 +43,7 @@ body {
     font-weight: 300;
     line-height: 1.6;
     color: var(--biela);
-    background-color: var(--noc);
-    background-image: url(../img/zrno.png?v=2),
-        radial-gradient(72% 78vh at 50% 44vh, rgba(16, 45, 77, 0.589) 0%, rgba(16, 45, 77, 0.507) 18%, rgba(16, 45, 77, 0.342) 36%, rgba(16, 45, 77, 0.171) 54%, rgba(16, 45, 77, 0.059) 72%, rgba(16, 45, 77, 0.012) 88%, rgba(16, 45, 77, 0) 100%),
-        radial-gradient(62% 15% at 102% 28%, rgba(18, 58, 98, 0.9) 0%, rgba(18, 58, 98, 0.774) 18%, rgba(18, 58, 98, 0.522) 36%, rgba(18, 58, 98, 0.261) 54%, rgba(18, 58, 98, 0.09) 72%, rgba(18, 58, 98, 0.018) 88%, rgba(18, 58, 98, 0) 100%),
-        radial-gradient(66% 27% at -4% 43%, rgba(19, 53, 93, 0.85) 0%, rgba(19, 53, 93, 0.731) 18%, rgba(19, 53, 93, 0.493) 36%, rgba(19, 53, 93, 0.246) 54%, rgba(19, 53, 93, 0.085) 72%, rgba(19, 53, 93, 0.017) 88%, rgba(19, 53, 93, 0) 100%),
-        radial-gradient(56% 15% at 104% 62%, rgba(17, 55, 92, 0.8) 0%, rgba(17, 55, 92, 0.688) 18%, rgba(17, 55, 92, 0.464) 36%, rgba(17, 55, 92, 0.232) 54%, rgba(17, 55, 92, 0.08) 72%, rgba(17, 55, 92, 0.016) 88%, rgba(17, 55, 92, 0) 100%),
-        radial-gradient(60% 13% at 4% 78%, rgba(19, 53, 91, 0.6) 0%, rgba(19, 53, 91, 0.516) 18%, rgba(19, 53, 91, 0.348) 36%, rgba(19, 53, 91, 0.174) 54%, rgba(19, 53, 91, 0.06) 72%, rgba(19, 53, 91, 0.012) 88%, rgba(19, 53, 91, 0) 100%),
-        radial-gradient(85% 19% at 88% 99%, rgba(20, 64, 104, 0.88) 0%, rgba(20, 64, 104, 0.757) 18%, rgba(20, 64, 104, 0.51) 36%, rgba(20, 64, 104, 0.255) 54%, rgba(20, 64, 104, 0.088) 72%, rgba(20, 64, 104, 0.018) 88%, rgba(20, 64, 104, 0) 100%);
-    background-size: 100px, auto, auto, auto, auto, auto, auto;
+    background: var(--atrament);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -75,67 +69,6 @@ a {
     padding: 0 clamp(22px, 4.5vw, 56px);
 }
 
-.hlavicka {
-    position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 10;
-    transition: background .3s, border-color .3s;
-    border-bottom: 1px solid transparent;
-}
-
-.hlavicka.je-posunuta {
-    background: rgba(7, 18, 30, .82);
-    border-bottom-color: var(--ciara);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-}
-
-.hlavicka .obal {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 76px;
-}
-
-.hlavicka-logo {
-    padding: 14px 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .3s, visibility .3s;
-}
-
-.je-posunuta .hlavicka-logo {
-    opacity: 1;
-    visibility: visible;
-}
-
-.hlavicka-logo img {
-    width: auto;
-    height: 17px;
-}
-
-.menu {
-    display: flex;
-    gap: 36px;
-    margin-left: auto;
-}
-
-.menu a {
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: .02em;
-    white-space: nowrap;
-    text-decoration: none;
-    color: var(--tlmena);
-    transition: color .2s;
-}
-
-.menu a:hover {
-    color: var(--biela);
-}
-
 .uvod {
     position: relative;
     display: flex;
@@ -145,22 +78,7 @@ a {
     min-height: 100vh;
     min-height: 100svh;
     padding: 120px 24px;
-}
-
-.obloha {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 160%;
-    opacity: 0;
-    transition: opacity 1.4s;
-    pointer-events: none;
-}
-
-.obloha.je-hotova {
-    opacity: 1;
+    background: var(--atrament) url(../img/pozadie.jpg) 50% 50% / cover no-repeat;
 }
 
 .uvod-obsah {
@@ -233,6 +151,17 @@ a {
     }
 }
 
+.artos,
+.kontakt {
+    color: var(--atrament);
+    background: var(--papier);
+}
+
+.artos :focus-visible,
+.kontakt :focus-visible {
+    outline-color: var(--atrament);
+}
+
 .artos {
     padding: clamp(120px, 20vh, 220px) 0 clamp(100px, 14vh, 160px);
 }
@@ -257,13 +186,13 @@ a {
     max-width: 760px;
     margin: clamp(56px, 8vw, 96px) 0 0 auto;
     padding-top: 32px;
-    border-top: 1px solid var(--ciara);
+    border-top: 1px solid rgba(15, 41, 65, .18);
 }
 
 .artos-text p {
     margin: 0;
     font-size: 19px;
-    color: var(--tlmena);
+    color: var(--text);
 }
 
 .nadpis {
@@ -272,7 +201,25 @@ a {
     font-weight: 300;
     line-height: 1.1;
     letter-spacing: -.02em;
-    color: var(--biela);
+}
+
+.tmave {
+    position: relative;
+    z-index: 0;
+    background: var(--atrament);
+}
+
+.tmave::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    height: min(100%, 1180px);
+    background: url(../img/pozadie.jpg) 50% 50% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
 }
 
 .projekty {
@@ -415,7 +362,7 @@ a {
 }
 
 .email:hover {
-    color: var(--modra);
+    color: #007BA3;
 }
 
 .kontakt-udaje {
@@ -428,11 +375,11 @@ a {
 .kontakt-udaje p {
     margin: 0;
     font-size: 17px;
-    color: var(--tlmena);
+    color: var(--text);
 }
 
 .paticka {
-    border-top: 1px solid var(--ciara);
+    background: var(--noc);
 }
 
 .paticka .obal {
@@ -468,35 +415,7 @@ a {
     }
 }
 
-@media (max-width: 700px) {
-    body {
-        background-image: url(../img/zrno.png?v=2),
-            radial-gradient(130% 70vh at 50% 44vh, rgba(16, 45, 77, 0.558) 0%, rgba(16, 45, 77, 0.48) 18%, rgba(16, 45, 77, 0.324) 36%, rgba(16, 45, 77, 0.162) 54%, rgba(16, 45, 77, 0.056) 72%, rgba(16, 45, 77, 0.011) 88%, rgba(16, 45, 77, 0) 100%),
-            radial-gradient(120% 12% at 110% 28%, rgba(18, 58, 98, 0.8) 0%, rgba(18, 58, 98, 0.688) 18%, rgba(18, 58, 98, 0.464) 36%, rgba(18, 58, 98, 0.232) 54%, rgba(18, 58, 98, 0.08) 72%, rgba(18, 58, 98, 0.016) 88%, rgba(18, 58, 98, 0) 100%),
-            radial-gradient(125% 25% at -10% 43%, rgba(19, 53, 93, 0.75) 0%, rgba(19, 53, 93, 0.645) 18%, rgba(19, 53, 93, 0.435) 36%, rgba(19, 53, 93, 0.217) 54%, rgba(19, 53, 93, 0.075) 72%, rgba(19, 53, 93, 0.015) 88%, rgba(19, 53, 93, 0) 100%),
-            radial-gradient(120% 13% at 110% 63%, rgba(17, 55, 92, 0.7) 0%, rgba(17, 55, 92, 0.602) 18%, rgba(17, 55, 92, 0.406) 36%, rgba(17, 55, 92, 0.203) 54%, rgba(17, 55, 92, 0.07) 72%, rgba(17, 55, 92, 0.014) 88%, rgba(17, 55, 92, 0) 100%),
-            radial-gradient(120% 11% at -10% 80%, rgba(19, 53, 91, 0.6) 0%, rgba(19, 53, 91, 0.516) 18%, rgba(19, 53, 91, 0.348) 36%, rgba(19, 53, 91, 0.174) 54%, rgba(19, 53, 91, 0.06) 72%, rgba(19, 53, 91, 0.012) 88%, rgba(19, 53, 91, 0) 100%),
-            radial-gradient(150% 15% at 90% 100%, rgba(20, 64, 104, 0.9) 0%, rgba(20, 64, 104, 0.774) 18%, rgba(20, 64, 104, 0.522) 36%, rgba(20, 64, 104, 0.261) 54%, rgba(20, 64, 104, 0.09) 72%, rgba(20, 64, 104, 0.018) 88%, rgba(20, 64, 104, 0) 100%);
-    }
-}
-
 @media (max-width: 640px) {
-    .hlavicka .obal {
-        height: 64px;
-    }
-
-    .hlavicka-logo img {
-        height: 13px;
-    }
-
-    .menu {
-        gap: 20px;
-    }
-
-    .menu a {
-        font-size: 14px;
-    }
-
     .partneri-zoznam {
         grid-template-columns: 1fr;
     }
@@ -507,26 +426,6 @@ a {
 
     .kontakt-udaje {
         grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 430px) {
-    .hlavicka-logo img {
-        height: 11px;
-    }
-
-    .menu {
-        gap: 14px;
-    }
-}
-
-@media (max-width: 389px) {
-    .hlavicka:not(.je-posunuta) .hlavicka-logo {
-        display: none;
-    }
-
-    .je-posunuta .menu a:first-child {
-        display: none;
     }
 }
 
