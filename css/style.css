@@ -179,6 +179,7 @@ a {
 .logo img {
     width: clamp(190px, 19vw, 260px);
     height: auto;
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, .4)) drop-shadow(0 0 16px rgba(176, 208, 246, .3));
 }
 
 .slogan {
@@ -186,7 +187,7 @@ a {
     font-size: clamp(17px, 1.5vw, 21px);
     font-weight: 300;
     letter-spacing: .14em;
-    color: var(--tlmena);
+    color: rgba(238, 243, 248, .8);
 }
 
 .dole {
