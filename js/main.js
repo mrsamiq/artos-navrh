@@ -255,6 +255,7 @@
         var hlavicka = document.querySelector('.hlavicka');
         var slova = [].slice.call(document.querySelectorAll('.veta .slovo'));
         var veta = document.querySelector('.veta');
+        var sekcia = document.querySelector('#kto-sme');
         var riadky = [].slice.call(document.querySelectorAll('.projekty-zoznam li'));
 
         function obnov() {
@@ -262,7 +263,8 @@
             hlavicka.classList.toggle('je-posunuta', window.scrollY > vh * 0.6);
             if (veta && slova.length) {
                 var r = veta.getBoundingClientRect();
-                var postup = (vh * 0.82 - r.top) / (vh * 0.5 + r.height * 0.6);
+                var koniec = r.top - sekcia.getBoundingClientRect().top + vh * 0.1;
+                var postup = (vh * 0.82 - r.top) / Math.max(1, vh * 0.82 - koniec);
                 postup = Math.max(0, Math.min(1, postup));
                 var svieti = postup * slova.length;
                 slova.forEach(function (s, i) {
