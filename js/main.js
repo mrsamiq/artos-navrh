@@ -1,16 +1,15 @@
 (function () {
-    function bodky() {
+    function obloha() {
         var uvod = document.querySelector('.uvod');
-        var platno = document.querySelector('.bodky');
+        var platno = document.querySelector('.obloha');
         if (!uvod || !platno) {
             return;
         }
         var pokoj = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var kontext = platno.getContext('2d');
-        var zaciatok = performance.now();
-        var naposledy = 0;
-        var bezi = false;
-        var mriezka = [];
+        var hviezdy = [];
+        var logo = {};
+        var prelet = null;
         var w = 0;
         var h = 0;
         var dpr = 1;
@@ -23,67 +22,129 @@
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             platno.width = Math.round(w * dpr);
             platno.height = Math.round(h * dpr);
-            var krok = w < 700 ? 22 : 26;
-            var sx = o.left - r.left + o.width / 2;
-            var sy = o.top - r.top + o.height / 2;
-            var rx = Math.max(150, o.width * 0.72) * 1.25;
-            var ry = Math.max(130, o.height * 0.78) * 1.25;
-            var dosah = Math.max(w, h) * 0.75;
-            mriezka = [];
-            for (var y = krok / 2; y < h; y += krok) {
-                for (var x = krok / 2; x < w; x += krok) {
-                    var okraj = Math.sqrt(Math.pow(x - w / 2, 2) + Math.pow(y - h / 2, 2)) / dosah;
-                    var logo = Math.sqrt(Math.pow((x - sx) / rx, 2) + Math.pow((y - sy) / ry, 2));
-                    var sila = Math.max(0, 1 - okraj * okraj) * Math.min(1, Math.max(0.12, (logo - 0.35) / 0.65)) * Math.min(1, Math.max(0, (y - 45) / 70));
-                    if (sila > 0.02) {
-                        mriezka.push({ x: x, y: y, u: x / w * 0.75 + y / h * 0.45, sila: sila });
+            logo = { x1: o.left - r.left - 40, x2: o.right - r.left + 40, y1: o.top - r.top - 40, y2: o.bottom - r.top + 40 };
+            var zrno = 1876;
+            function nahoda() {
+                zrno = zrno * 16807 % 2147483647;
+                return zrno / 2147483647;
+            }
+            hviezdy = [];
+            var pocet = Math.round(w * h / 13000);
+            for (var i = 0; i < pocet; i++) {
+                var x = nahoda() * w;
+                var y = nahoda() * h;
+                var jas = Math.pow(nahoda(), 3);
+                if (y < 64 || vLogu(x, y) || Math.abs(x - w / 2) < 40 && y > h - 90) {
+                    continue;
+                }
+                hviezdy.push({ x: x, y: y, r: 0.45 + jas * 0.6, a: (0.14 + jas * 0.5) * Math.min(1, (h - y) / (h * 0.25)) });
+            }
+        }
+
+        function vLogu(x, y) {
+            return x > logo.x1 && x < logo.x2 && y > logo.y1 && y < logo.y2;
+        }
+
+        function draha() {
+            var dlzka = Math.min(620, Math.max(260, w * 0.42));
+            var uhol = 0.36;
+            for (var pokus = 0; pokus < 60; pokus++) {
+                var x = w * (-0.08 + Math.random() * 0.85);
+                var y = h * (0.1 + Math.random() * 0.62);
+                var volna = true;
+                for (var i = 0; i <= 24; i++) {
+                    var bx = x + Math.cos(uhol) * dlzka * i / 24;
+                    var by = y + Math.sin(uhol) * dlzka * i / 24;
+                    if (vLogu(bx, by) || by > h * 0.88) {
+                        volna = false;
+                        break;
                     }
                 }
+                if (volna) {
+                    return { x: x, y: y, dx: Math.cos(uhol), dy: Math.sin(uhol), dlzka: dlzka, zaciatok: performance.now(), trvanie: 1150 + Math.random() * 350 };
+                }
             }
+            return null;
         }
 
-        function kresli(cas) {
-            var poloha = -0.35 + (cas - zaciatok) / 9000 % 1 * 1.9;
+        function kresliHviezdy() {
             kontext.setTransform(dpr, 0, 0, dpr, 0, 0);
             kontext.clearRect(0, 0, w, h);
-            kontext.fillStyle = '#9CC8F0';
-            mriezka.forEach(function (b) {
-                var vlna = pokoj ? 0 : Math.exp(-Math.pow((b.u - poloha) / 0.1, 2));
-                var r = 0.85 + vlna * 0.45;
-                kontext.globalAlpha = (0.2 + vlna * 0.3) * b.sila;
-                kontext.fillRect(b.x - r, b.y - r, r * 2, r * 2);
+            kontext.fillStyle = '#DCEBFA';
+            hviezdy.forEach(function (s) {
+                kontext.globalAlpha = s.a;
+                kontext.beginPath();
+                kontext.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                kontext.fill();
             });
+            kontext.globalAlpha = 1;
         }
 
-        function krok(cas) {
-            if (!bezi) {
+        function kresliStopu(cas) {
+            var t = Math.max(0, (cas - prelet.zaciatok) / prelet.trvanie);
+            kresliHviezdy();
+            if (t >= 1) {
+                prelet = null;
+                dalsia();
                 return;
             }
-            if (cas - naposledy > 30) {
-                naposledy = cas;
-                kresli(cas);
-            }
-            requestAnimationFrame(krok);
+            var cesta = 1 - Math.pow(1 - t, 1.6);
+            var chvost = prelet.dlzka * 0.5 * Math.min(1, t / 0.35);
+            var jas = Math.min(1, t / 0.18) * Math.min(1, (1 - t) / 0.45);
+            var hx = prelet.x + prelet.dx * prelet.dlzka * cesta;
+            var hy = prelet.y + prelet.dy * prelet.dlzka * cesta;
+            var kx = hx - prelet.dx * chvost;
+            var ky = hy - prelet.dy * chvost;
+            var stopa = kontext.createLinearGradient(kx, ky, hx, hy);
+            stopa.addColorStop(0, 'rgba(150, 200, 245, 0)');
+            stopa.addColorStop(0.6, 'rgba(176, 214, 248, ' + (0.22 * jas).toFixed(3) + ')');
+            stopa.addColorStop(1, 'rgba(244, 250, 255, ' + (0.95 * jas).toFixed(3) + ')');
+            kontext.fillStyle = stopa;
+            kontext.beginPath();
+            kontext.moveTo(kx, ky);
+            kontext.lineTo(hx - prelet.dy * 0.9, hy + prelet.dx * 0.9);
+            kontext.lineTo(hx + prelet.dx * 1.6, hy + prelet.dy * 1.6);
+            kontext.lineTo(hx + prelet.dy * 0.9, hy - prelet.dx * 0.9);
+            kontext.closePath();
+            kontext.fill();
+            kontext.save();
+            kontext.translate(hx, hy);
+            kontext.rotate(Math.atan2(prelet.dy, prelet.dx));
+            kontext.scale(5, 1);
+            var ziara = kontext.createRadialGradient(0, 0, 0, 0, 0, 4);
+            ziara.addColorStop(0, 'rgba(206, 230, 255, ' + (0.34 * jas).toFixed(3) + ')');
+            ziara.addColorStop(1, 'rgba(160, 205, 245, 0)');
+            kontext.fillStyle = ziara;
+            kontext.fillRect(-4, -4, 5, 8);
+            kontext.restore();
+            requestAnimationFrame(kresliStopu);
         }
 
-        function obnov() {
-            var vidno = window.scrollY < h;
-            if (pokoj || vidno === bezi) {
+        function vypusti() {
+            if (document.hidden || window.scrollY > h * 0.7) {
+                dalsia();
                 return;
             }
-            bezi = vidno;
-            if (bezi) {
-                requestAnimationFrame(krok);
+            prelet = draha();
+            if (prelet) {
+                requestAnimationFrame(kresliStopu);
+            } else {
+                dalsia();
             }
+        }
+
+        function dalsia() {
+            setTimeout(vypusti, 3800 + Math.random() * 3200);
         }
 
         rozmer();
-        kresli(zaciatok);
-        obnov();
-        window.addEventListener('scroll', obnov, { passive: true });
+        kresliHviezdy();
+        if (!pokoj) {
+            setTimeout(vypusti, 900);
+        }
         window.addEventListener('resize', function () {
             rozmer();
-            kresli(performance.now());
+            kresliHviezdy();
         });
     }
 
@@ -129,7 +190,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        bodky();
+        obloha();
         rolovanie();
     });
 })();
