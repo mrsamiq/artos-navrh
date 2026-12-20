@@ -23,7 +23,6 @@
     --text: #5B5B5B;
     --biela: #EEF3F8;
     --tlmena: rgba(238, 243, 248, .6);
-    --ciara: rgba(238, 243, 248, .12);
     --modra: #00A3D6;
 }
 
@@ -162,31 +161,32 @@ a {
     outline-color: var(--atrament);
 }
 
-.artos {
-    padding: clamp(120px, 20vh, 220px) 0 clamp(100px, 14vh, 160px);
+.artos,
+.projekty,
+.kontakt {
+    padding: clamp(72px, 12vh, 124px) 0;
+}
+
+.artos .obal,
+.projekty .obal,
+.kontakt .obal {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 40px clamp(40px, 4.6vw, 64px);
 }
 
 .veta {
-    max-width: 15.5em;
+    max-width: 14em;
     margin: 0;
-    font-size: clamp(34px, 5.4vw, 74px);
+    font-size: clamp(31px, 3.1vw, 45px);
     font-weight: 300;
-    line-height: 1.1;
-    letter-spacing: -.025em;
+    line-height: 1.16;
+    letter-spacing: -.02em;
+    text-wrap: balance;
 }
 
 .js .slovo {
     opacity: .16;
-}
-
-.artos-text {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px clamp(32px, 5vw, 72px);
-    max-width: 760px;
-    margin: clamp(56px, 8vw, 96px) 0 0 auto;
-    padding-top: 32px;
-    border-top: 1px solid rgba(15, 41, 65, .18);
 }
 
 .artos-text p {
@@ -195,154 +195,88 @@ a {
     color: var(--text);
 }
 
+.artos-text p + p {
+    margin-top: 18px;
+}
+
 .nadpis {
     margin: 0;
-    font-size: clamp(32px, 4vw, 54px);
+    font-size: clamp(31px, 3.1vw, 45px);
     font-weight: 300;
-    line-height: 1.1;
+    line-height: 1.16;
     letter-spacing: -.02em;
 }
 
-.tmave {
+.projekty {
     background: var(--atrament);
 }
 
-.projekty {
-    padding: clamp(80px, 12vh, 140px) 0;
-}
-
-.projekty .obal {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 48px;
-    align-items: start;
-}
-
-.projekty .nadpis {
-    position: sticky;
-    top: 40vh;
-}
-
 .projekty-zoznam {
+    grid-row: 1 / span 2;
+    grid-column: 2;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--ciara);
+    font-size: clamp(20px, 1.7vw, 24px);
+    line-height: 1.75;
 }
 
-.projekty-zoznam li {
+.znacka {
+    align-self: end;
+    max-width: 17em;
+    margin: 0;
+    font-size: clamp(20px, 1.7vw, 24px);
+    line-height: 1.45;
+    color: rgba(238, 243, 248, .8);
+}
+
+.operatori {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    padding: clamp(26px, 3.4vw, 40px) 0;
-    border-top: 1px solid var(--ciara);
-    font-size: clamp(24px, 2.6vw, 36px);
-    line-height: 1.2;
-    letter-spacing: -.015em;
-    color: rgba(238, 243, 248, .5);
-    transition: color .4s;
-}
-
-.projekty-zoznam li.je-aktivny {
-    color: var(--biela);
-}
-
-.projekty-zoznam svg {
-    flex: none;
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.partneri {
-    padding: clamp(80px, 12vh, 140px) 0;
-}
-
-.partneri-zoznam {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin: clamp(40px, 6vw, 72px) 0 0;
+    gap: 22px 36px;
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
     padding: 0;
-    overflow: hidden;
     list-style: none;
-    border-top: 1px solid var(--ciara);
-    border-bottom: 1px solid var(--ciara);
 }
 
-.partneri-zoznam li {
-    box-shadow: 1px 0 0 var(--ciara), 0 1px 0 var(--ciara);
-}
-
-.partneri-zoznam a {
+.operatori a {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 22px;
-    height: 100%;
-    padding: clamp(44px, 6vw, 72px) 20px;
+    gap: 9px;
+    min-height: 44px;
     text-decoration: none;
-}
-
-.partneri-zoznam img {
-    height: 56px;
-    max-width: 80%;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
     opacity: .86;
-    transition: opacity .25s;
+    transition: opacity .2s;
 }
 
-.partneri-zoznam a:hover img {
+.operatori a:hover {
     opacity: 1;
 }
 
-.logo-condornet {
-    width: 180px;
+.operatori img {
+    max-width: 100%;
+    height: auto;
+    filter: brightness(0) invert(1);
 }
 
-.logo-gaya {
-    width: 137px;
-}
-
-.logo-netspace {
-    width: 167px;
-}
-
-.logo-nuo {
-    width: 105px;
-}
-
-.domena {
-    font-size: 15px;
-    letter-spacing: .04em;
-    color: var(--tlmena);
-    transition: color .25s;
-}
-
-.partneri-zoznam a:hover .domena {
-    color: var(--biela);
-}
-
-.kontakt {
-    padding: clamp(80px, 12vh, 140px) 0 clamp(96px, 14vh, 160px);
+.operatori span {
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #FFFFFF;
 }
 
 .email {
     display: inline-block;
-    margin-top: clamp(28px, 4vw, 48px);
-    font-size: clamp(30px, 5vw, 68px);
-    font-weight: 300;
-    line-height: 1.1;
-    letter-spacing: -.02em;
+    margin-top: 24px;
+    padding-bottom: 4px;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.3;
     text-decoration: none;
     background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-    padding-bottom: 8px;
     transition: color .2s;
 }
 
@@ -351,15 +285,14 @@ a {
 }
 
 .kontakt-udaje {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    gap: 24px clamp(48px, 8vw, 120px);
-    margin-top: clamp(48px, 6vw, 72px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px clamp(36px, 4vw, 64px);
 }
 
 .kontakt-udaje p {
     margin: 0;
-    font-size: 17px;
+    font-size: 19px;
     color: var(--text);
 }
 
@@ -378,39 +311,35 @@ a {
     color: var(--tlmena);
 }
 
-@media (max-width: 1000px) {
-    .partneri-zoznam {
-        grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1180px) {
+    .operatori {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 860px) {
-    .projekty .obal {
+    .artos .obal,
+    .projekty .obal,
+    .kontakt .obal {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 32px;
     }
 
-    .projekty .nadpis {
-        position: static;
-    }
-
-    .artos-text {
-        grid-template-columns: 1fr;
-        margin-left: 0;
+    .projekty-zoznam {
+        grid-row: auto;
+        grid-column: auto;
     }
 }
 
 @media (max-width: 640px) {
-    .partneri-zoznam {
-        grid-template-columns: 1fr;
+    .operatori {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 20px;
     }
 
-    .partneri-zoznam a {
-        padding: 40px 20px;
-    }
-
-    .kontakt-udaje {
-        grid-template-columns: 1fr;
+    .operatori span {
+        font-size: 16px;
     }
 }
 
