@@ -168,7 +168,6 @@ a {
 }
 
 .artos .obal,
-.projekty .obal,
 .kontakt .obal {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -212,19 +211,39 @@ a {
 }
 
 .projekty-zoznam {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: clamp(32px, 4vw, 56px) 0 0;
     padding: 0;
     list-style: none;
-    font-size: clamp(20px, 1.7vw, 24px);
-    line-height: 1.75;
+}
+
+.projekty-zoznam li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px 12px 16px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--atrament);
+    background: var(--papier);
+}
+
+.projekty-zoznam svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .znacka {
-    align-self: end;
-    max-width: 17em;
-    margin: 0;
+    margin: clamp(48px, 6vw, 84px) 0 0;
     font-size: clamp(20px, 1.7vw, 24px);
     line-height: 1.45;
     color: rgba(238, 243, 248, .8);
@@ -236,8 +255,7 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 22px 36px;
-    grid-column: 1 / -1;
-    margin: 8px 0 0;
+    margin: 24px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -311,6 +329,12 @@ a {
     color: var(--tlmena);
 }
 
+@media (max-width: 1230px) {
+    .projekty-zoznam {
+        max-width: 660px;
+    }
+}
+
 @media (max-width: 1180px) {
     .operatori {
         display: grid;
@@ -320,15 +344,9 @@ a {
 
 @media (max-width: 860px) {
     .artos .obal,
-    .projekty .obal,
     .kontakt .obal {
         grid-template-columns: 1fr;
         gap: 32px;
-    }
-
-    .projekty-zoznam {
-        grid-row: auto;
-        grid-column: auto;
     }
 }
 
@@ -339,6 +357,13 @@ a {
     }
 
     .operatori span {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .projekty-zoznam li {
+        padding: 11px 13px;
         font-size: 16px;
     }
 }
