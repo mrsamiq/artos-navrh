@@ -174,6 +174,8 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    min-height: 74vh;
+    min-height: 74svh;
 }
 
 .artos .obal,
