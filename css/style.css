@@ -163,6 +163,7 @@ a {
 
 .artos,
 .projekty,
+.partneri,
 .kontakt {
     padding: clamp(72px, 12vh, 124px) 0;
 }
@@ -218,6 +219,10 @@ a {
     background: var(--atrament);
 }
 
+.partneri {
+    background: #0C2236;
+}
+
 .projekty-zoznam {
     display: flex;
     flex-wrap: wrap;
@@ -251,9 +256,8 @@ a {
 }
 
 .znacka {
-    margin: clamp(48px, 6vw, 84px) 0 0;
-    font-size: clamp(20px, 1.7vw, 24px);
-    line-height: 1.45;
+    margin: clamp(20px, 2.4vw, 32px) 0 0;
+    font-size: clamp(19px, 1.5vw, 21px);
     color: rgba(238, 243, 248, .8);
 }
 
@@ -263,7 +267,7 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 22px 36px;
-    margin: 24px 0 0;
+    margin: clamp(32px, 4vw, 52px) 0 0;
     padding: 0;
     list-style: none;
 }
