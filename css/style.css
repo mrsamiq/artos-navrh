@@ -151,13 +151,13 @@ a {
 }
 
 .artos,
-.kontakt {
+.partneri {
     color: var(--atrament);
     background: var(--papier);
 }
 
 .artos :focus-visible,
-.kontakt :focus-visible {
+.partneri :focus-visible {
     outline-color: var(--atrament);
 }
 
@@ -219,8 +219,8 @@ a {
     background: var(--atrament);
 }
 
-.partneri {
-    background: #0C2236;
+.kontakt {
+    background: var(--atrament);
 }
 
 .projekty-zoznam {
@@ -258,7 +258,7 @@ a {
 .znacka {
     margin: clamp(20px, 2.4vw, 32px) 0 0;
     font-size: clamp(19px, 1.5vw, 21px);
-    color: rgba(238, 243, 248, .8);
+    color: var(--text);
 }
 
 .operatori {
@@ -289,14 +289,14 @@ a {
 .operatori img {
     max-width: 100%;
     height: auto;
-    filter: brightness(0) invert(1);
+    filter: brightness(0) saturate(100%) invert(11%) sepia(64%) saturate(914%) hue-rotate(174deg) brightness(95%) contrast(94%);
 }
 
 .operatori span {
     font-size: 18px;
     font-weight: 600;
     white-space: nowrap;
-    color: #FFFFFF;
+    color: var(--atrament);
 }
 
 .email {
@@ -311,7 +311,7 @@ a {
 }
 
 .email:hover {
-    color: #007BA3;
+    color: var(--modra);
 }
 
 .kontakt-udaje {
@@ -323,7 +323,7 @@ a {
 .kontakt-udaje p {
     margin: 0;
     font-size: 19px;
-    color: var(--text);
+    color: rgba(238, 243, 248, .72);
 }
 
 .paticka {
