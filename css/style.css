@@ -168,6 +168,14 @@ a {
     padding: clamp(72px, 12vh, 124px) 0;
 }
 
+.artos,
+.projekty,
+.partneri {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 .artos .obal,
 .kontakt .obal {
     display: grid;
