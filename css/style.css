@@ -173,6 +173,11 @@ a {
     background: var(--papier);
 }
 
+.artos .dole,
+.partneri .dole {
+    color: var(--text);
+}
+
 .artos :focus-visible,
 .partneri :focus-visible {
     outline-color: var(--atrament);
@@ -188,9 +193,11 @@ a {
 .artos,
 .projekty,
 .partneri {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: clamp(84px, 12vh, 124px) 0;
     min-height: 100vh;
     min-height: 100svh;
 }
