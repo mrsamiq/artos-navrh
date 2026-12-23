@@ -115,14 +115,13 @@ a {
 .logo img {
     width: clamp(190px, 19vw, 260px);
     height: auto;
-    filter: drop-shadow(0 0 1px rgba(255, 255, 255, .4)) drop-shadow(0 0 16px rgba(176, 208, 246, .3));
 }
 
 .slogan {
-    margin: 26px 0 0;
-    font-size: clamp(17px, 1.5vw, 21px);
-    letter-spacing: .14em;
-    color: rgba(238, 243, 248, .8);
+    margin: 20px 0 0;
+    font-size: clamp(13px, 1.15vw, 16px);
+    letter-spacing: .12em;
+    color: #FEFEFE;
 }
 
 .dole {
