@@ -226,10 +226,6 @@ a {
     letter-spacing: -.02em;
 }
 
-.js .slovo {
-    opacity: .16;
-}
-
 .artos-text p {
     margin: 0;
     color: var(--text);
