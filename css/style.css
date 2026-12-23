@@ -37,7 +37,7 @@
 :root {
     --noc: #081B2C;
     --atrament: #0F2941;
-    --papier: #EBECEC;
+    --papier: #FFFFFF;
     --text: #5B5B5B;
     --biela: #EEF3F8;
     --tlmena: rgba(238, 243, 248, .6);
@@ -191,8 +191,15 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 74vh;
-    min-height: 74svh;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.kontakt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 372px;
 }
 
 .artos .obal,
@@ -269,6 +276,7 @@ a {
     line-height: 1.35;
     color: var(--atrament);
     background: var(--papier);
+    border-radius: 12px;
 }
 
 .projekty-zoznam svg {
