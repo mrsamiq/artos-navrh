@@ -37,8 +37,7 @@
 :root {
     --noc: #081B2C;
     --atrament: #0F2941;
-    --papier: #FFFFFF;
-    --seda: #F1F4F7;
+    --papier: #EBECEC;
     --text: #5B5B5B;
     --biela: #EEF3F8;
     --tlmena: rgba(238, 243, 248, .6);
@@ -268,8 +267,8 @@ a {
     line-height: 1.25;
     letter-spacing: -.02em;
     color: var(--atrament);
-    background: var(--papier);
-    border-radius: 14px;
+    background: #FFFFFF;
+    border-radius: 8px;
 }
 
 .projekty-zoznam svg {
@@ -316,13 +315,13 @@ a {
     height: clamp(120px, 11.4vw, 164px);
     padding: 0 20px;
     text-decoration: none;
-    background: var(--seda);
-    border-radius: 14px;
+    background: #FFFFFF;
+    border-radius: 8px;
     transition: background .2s;
 }
 
 .operatori a:hover {
-    background: #E4E9EE;
+    background: #F6F7F7;
 }
 
 .operatori img {
