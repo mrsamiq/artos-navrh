@@ -212,43 +212,40 @@ a {
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: .3em;
-    text-align: center;
-    text-indent: .3em;
     text-transform: uppercase;
 }
 
-.artos .obal,
 .kontakt .obal {
     display: grid;
     grid-template-columns: 7fr 5fr;
     column-gap: clamp(40px, 6vw, 96px);
 }
 
-.artos .nadpis,
 .kontakt .nadpis {
     grid-column: 1 / -1;
 }
 
 .veta {
-    max-width: 14.6em;
-    margin: clamp(26px, 4vw, 58px) 0 0;
-    font-size: clamp(21px, 2.7vw, 38px);
-    line-height: 1.28;
-    letter-spacing: -.02em;
+    margin: clamp(24px, 3vw, 44px) 0 0;
+    font-size: clamp(27px, 3.5vw, 50px);
+    line-height: 1.2;
+    letter-spacing: -.028em;
+    text-wrap: balance;
 }
 
 .artos-text {
-    margin-top: clamp(30px, 4.2vw, 62px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    margin-top: clamp(28px, 4vw, 58px);
 }
 
 .artos-text p {
+    max-width: 24em;
     margin: 0;
+    font-size: clamp(18px, 1.5vw, 21px);
     color: var(--text);
     text-wrap: pretty;
-}
-
-.artos-text p + p {
-    margin-top: 14px;
 }
 
 .projekty-zoznam {
@@ -294,7 +291,6 @@ a {
     font-size: clamp(18px, 1.5vw, 21px);
     color: var(--text);
     text-wrap: pretty;
-    text-align: center;
 }
 
 .operatori {
@@ -412,10 +408,14 @@ a {
     .nadpis {
         font-size: clamp(18px, 5.9vw, 34px);
         letter-spacing: .2em;
-        text-indent: .2em;
     }
 
-    .artos .obal,
+    .veta {
+        font-size: clamp(19px, 6vw, 40px);
+        text-wrap: wrap;
+    }
+
+    .artos-text,
     .kontakt .obal {
         grid-template-columns: minmax(0, 1fr);
     }
