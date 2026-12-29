@@ -35,7 +35,6 @@
 }
 
 :root {
-    --noc: #081B2C;
     --atrament: #0F2941;
     --papier: #EBECEC;
     --text: #5B5B5B;
@@ -372,7 +371,7 @@ a {
 }
 
 .paticka {
-    background: var(--noc);
+    background: var(--atrament);
 }
 
 .paticka .obal {
