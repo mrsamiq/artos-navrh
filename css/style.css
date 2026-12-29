@@ -185,7 +185,7 @@ a {
 }
 
 .projekty {
-    background: var(--atrament) url(../img/pozadie.jpg) 50% 50% / cover no-repeat;
+    background: var(--atrament);
 }
 
 .artos,
