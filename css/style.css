@@ -43,6 +43,7 @@
     --biela: #EEF3F8;
     --tlmena: rgba(238, 243, 248, .6);
     --modra: #00A3D6;
+    --vyska: min(748px, 458px + 20vw);
 }
 
 * {
@@ -192,8 +193,14 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: min(748px, 458px + 20vw);
+    min-height: max(100vh, var(--vyska));
+    min-height: max(100svh, var(--vyska));
     padding: clamp(68px, 8vw, 116px) 0;
+}
+
+.kontakt {
+    min-height: calc(max(100vh, var(--vyska)) - 78px);
+    min-height: calc(max(100svh, var(--vyska)) - 78px);
 }
 
 .nadpis {
@@ -394,11 +401,8 @@ a {
 }
 
 @media (max-width: 760px) {
-    .artos,
-    .projekty,
-    .partneri,
-    .kontakt {
-        min-height: 646px;
+    :root {
+        --vyska: 696px;
     }
 
     .nadpis {
