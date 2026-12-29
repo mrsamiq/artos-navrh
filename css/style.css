@@ -266,9 +266,6 @@ a {
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: -.02em;
-    color: var(--atrament);
-    background: #FFFFFF;
-    border-radius: 8px;
 }
 
 .projekty-zoznam svg {
@@ -315,13 +312,11 @@ a {
     height: clamp(120px, 11.4vw, 164px);
     padding: 0 20px;
     text-decoration: none;
-    background: #FFFFFF;
-    border-radius: 8px;
-    transition: background .2s;
+    transition: opacity .2s;
 }
 
 .operatori a:hover {
-    background: #F6F7F7;
+    opacity: .7;
 }
 
 .operatori img {
