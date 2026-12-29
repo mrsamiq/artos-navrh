@@ -202,8 +202,8 @@ a {
 }
 
 .kontakt {
-    min-height: calc(max(100vh, var(--vyska)) - 78px);
-    min-height: calc(max(100svh, var(--vyska)) - 78px);
+    min-height: 372px;
+    padding: clamp(56px, 5.6vw, 80px) 0;
 }
 
 .nadpis {
@@ -213,6 +213,8 @@ a {
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: .3em;
+    text-align: center;
+    text-indent: .3em;
     text-transform: uppercase;
 }
 
@@ -230,14 +232,14 @@ a {
 
 .veta {
     max-width: 14.6em;
-    margin: clamp(22px, 2.4vw, 34px) 0 0;
+    margin: clamp(26px, 4vw, 58px) 0 0;
     font-size: clamp(21px, 2.7vw, 38px);
     line-height: 1.28;
     letter-spacing: -.02em;
 }
 
 .artos-text {
-    margin-top: 30px;
+    margin-top: clamp(30px, 4.2vw, 62px);
 }
 
 .artos-text p {
@@ -292,6 +294,7 @@ a {
     font-size: clamp(18px, 1.5vw, 21px);
     color: var(--text);
     text-wrap: pretty;
+    text-align: center;
 }
 
 .operatori {
@@ -409,6 +412,7 @@ a {
     .nadpis {
         font-size: clamp(18px, 5.9vw, 34px);
         letter-spacing: .2em;
+        text-indent: .2em;
     }
 
     .artos .obal,
