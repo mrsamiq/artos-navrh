@@ -208,11 +208,15 @@ a {
 .nadpis {
     margin: 0;
     font-family: 'Jost', 'Segoe UI', Arial, sans-serif;
-    font-size: clamp(32px, 3.1vw, 45px);
+    font-size: clamp(36px, 3.7vw, 54px);
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: .3em;
     text-transform: uppercase;
+}
+
+.artos .nadpis {
+    font-size: clamp(32px, 3.1vw, 45px);
+    letter-spacing: .3em;
 }
 
 .kontakt .obal {
@@ -417,6 +421,10 @@ a {
     }
 
     .nadpis {
+        font-size: clamp(25px, 7.8vw, 44px);
+    }
+
+    .artos .nadpis {
         font-size: clamp(18px, 5.9vw, 34px);
         letter-spacing: .2em;
     }
