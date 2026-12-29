@@ -185,6 +185,10 @@ a {
     background: var(--atrament);
 }
 
+.projekty {
+    background: var(--atrament) url(../img/pozadie.jpg) 50% 50% / cover no-repeat;
+}
+
 .artos,
 .projekty,
 .partneri,
