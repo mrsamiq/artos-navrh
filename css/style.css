@@ -296,6 +296,11 @@ a {
     text-wrap: pretty;
 }
 
+.znacka a {
+    margin: 0 -8px;
+    padding: 14px 8px;
+}
+
 .znacka img {
     display: inline-block;
     width: auto;
@@ -332,7 +337,8 @@ a {
     transition: opacity .2s;
 }
 
-.operatori a:hover {
+.operatori a:hover,
+.znacka a:hover {
     opacity: .7;
 }
 
