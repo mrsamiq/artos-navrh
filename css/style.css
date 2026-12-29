@@ -293,6 +293,14 @@ a {
     text-wrap: pretty;
 }
 
+.znacka img {
+    display: inline-block;
+    width: auto;
+    height: .76em;
+    margin-left: .1em;
+    vertical-align: baseline;
+}
+
 .operatori {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -328,6 +336,10 @@ a {
 .operatori img {
     max-width: 100%;
     height: auto;
+}
+
+.operatori img,
+.znacka img {
     filter: brightness(0) saturate(100%) invert(11%) sepia(64%) saturate(914%) hue-rotate(174deg) brightness(95%) contrast(94%);
 }
 
