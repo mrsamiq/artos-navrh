@@ -148,7 +148,22 @@ a {
     min-height: 100vh;
     min-height: 100svh;
     padding: 120px 24px;
-    background: var(--atrament) url(../img/pozadie.jpg) 50% 50% / cover no-repeat;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--atrament);
+}
+
+.uvod::before {
+    content: "";
+    position: absolute;
+    top: calc(50% + 130px);
+    right: 0;
+    left: 0;
+    z-index: -1;
+    height: 100%;
+    height: max(66.7vw, 90%);
+    background: url(../img/dialnica.jpg) 50% 0 / cover no-repeat;
+    transform: translateY(-49%);
 }
 
 .uvod-obsah {
@@ -237,7 +252,23 @@ a {
 }
 
 .projekty {
-    background: var(--atrament) url(../img/svetla.jpg) 50% 50% / cover no-repeat;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--atrament);
+}
+
+.projekty::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background: url(../img/dialnica-svetla.jpg) 50% 70% / cover no-repeat;
+    transform: scale(1.9);
+    transform-origin: 96% 64%;
 }
 
 .artos,
@@ -354,9 +385,9 @@ a {
 .znacka img {
     display: inline-block;
     width: auto;
-    height: 1em;
-    margin-left: .12em;
-    vertical-align: -.13em;
+    height: 1.4em;
+    margin-left: .16em;
+    vertical-align: -.33em;
 }
 
 .operatori {
@@ -472,8 +503,14 @@ a {
 }
 
 @media (max-width: 760px) {
-    .projekty {
-        background-position: 82% 50%;
+    .uvod::before {
+        top: calc(50% + 90px);
+        background-position: 78% 0;
+        transform: translateY(-38.5%);
+    }
+
+    .projekty::before {
+        background-position: 78% 70%;
     }
 
     :root {
