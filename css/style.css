@@ -185,7 +185,7 @@ a {
 }
 
 .projekty {
-    background: var(--atrament);
+    background: var(--atrament) url(../img/svetla.jpg) 50% 50% / cover no-repeat;
 }
 
 .artos,
@@ -420,6 +420,10 @@ a {
 }
 
 @media (max-width: 760px) {
+    .projekty {
+        background-position: 82% 50%;
+    }
+
     :root {
         --vyska: 696px;
     }
