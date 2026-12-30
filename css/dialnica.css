@@ -21,12 +21,17 @@
 }
 
 .uvod::before {
-    background-image: url(../img/dialnica.jpg);
-    transform: translateY(18%);
+    top: calc(50% + 130px);
+    bottom: auto;
+    height: 100%;
+    height: max(66.7vw, 90%);
+    background-image: url(../img/dialnica.jpg?v=ac4ba942);
+    background-position: 50% 0;
+    transform: translateY(-49%);
 }
 
 .projekty::before {
-    background-image: url(../img/dialnica-svetla.jpg);
+    background-image: url(../img/dialnica-svetla.jpg?v=6fbc86f6);
     transform: scale(1.9);
     transform-origin: 96% 64%;
 }
@@ -38,7 +43,12 @@
 }
 
 @media (max-width: 760px) {
-    .uvod::before,
+    .uvod::before {
+        top: calc(50% + 90px);
+        background-position: 78% 0;
+        transform: translateY(-38.5%);
+    }
+
     .projekty::before {
         background-position: 78% 70%;
     }
