@@ -371,7 +371,7 @@ a {
 }
 
 .znacka {
-    margin: 10px 0 0;
+    margin: -5px 0 0;
     font-size: clamp(18px, 1.5vw, 21px);
     color: var(--text);
     text-wrap: pretty;
@@ -387,7 +387,7 @@ a {
     width: 134px;
     height: auto;
     margin-left: .35em;
-    vertical-align: middle;
+    vertical-align: -3px;
 }
 
 .operatori {
