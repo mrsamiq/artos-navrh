@@ -13,9 +13,24 @@
     <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=71c69bbe">
+    <link rel="stylesheet" href="css/style.css?v=7adc510b">
 </head>
 <body>
+<div class="nacitanie" aria-hidden="true"><span></span><span></span><span></span></div>
+<script>
+(function () {
+    var html = document.documentElement;
+    var zaciatok = Date.now();
+    function ukaz() {
+        setTimeout(function () {
+            html.classList.add('nacitane');
+        }, Math.max(0, 700 - (Date.now() - zaciatok)));
+    }
+    html.classList.add('nacitava');
+    window.addEventListener('load', ukaz);
+    setTimeout(ukaz, 5000);
+})();
+</script>
 <main>
     <section class="uvod">
         <div class="uvod-obsah">

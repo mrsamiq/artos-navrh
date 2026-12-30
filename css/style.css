@@ -87,6 +87,58 @@ a {
     padding: 0 clamp(22px, 4.5vw, 56px);
 }
 
+.nacitanie {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--atrament);
+}
+
+.nacitava .nacitanie {
+    display: flex;
+}
+
+.nacitane .nacitanie {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .5s, visibility 0s .5s;
+}
+
+.nacitanie span {
+    width: 10px;
+    height: 10px;
+    margin: 0 7px;
+    border-radius: 50%;
+    background: #EEEEEE;
+    animation: bodka 1.4s infinite ease-in-out both;
+}
+
+.nacitanie span:nth-child(1) {
+    animation-delay: -.32s;
+}
+
+.nacitanie span:nth-child(2) {
+    animation-delay: -.16s;
+}
+
+@keyframes bodka {
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
 .uvod {
     position: relative;
     display: flex;
@@ -504,6 +556,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .nacitava .nacitanie {
+        display: none;
+    }
+
     html {
         scroll-behavior: auto;
     }
