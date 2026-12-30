@@ -371,7 +371,7 @@ a {
 }
 
 .znacka {
-    margin: 18px 0 0;
+    margin: 10px 0 0;
     font-size: clamp(18px, 1.5vw, 21px);
     color: var(--text);
     text-wrap: pretty;
@@ -384,10 +384,10 @@ a {
 
 .znacka img {
     display: inline-block;
-    width: auto;
-    height: 1.4em;
-    margin-left: .16em;
-    vertical-align: -.33em;
+    width: 134px;
+    height: auto;
+    margin-left: .35em;
+    vertical-align: middle;
 }
 
 .operatori {
@@ -567,6 +567,14 @@ a {
 
     .operatori li:last-child:nth-child(odd) {
         grid-column: 1 / -1;
+    }
+
+    .znacka {
+        margin-top: 18px;
+    }
+
+    .znacka img {
+        width: 112px;
     }
 
     .operatori img {
