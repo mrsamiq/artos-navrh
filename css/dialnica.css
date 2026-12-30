@@ -1,0 +1,45 @@
+.uvod,
+.projekty {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--atrament);
+}
+
+.uvod::before,
+.projekty::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background-position: 50% 70%;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.uvod::before {
+    background-image: url(../img/dialnica.jpg);
+    transform: translateY(18%);
+}
+
+.projekty::before {
+    background-image: url(../img/dialnica-svetla.jpg);
+    transform: scale(1.9);
+    transform-origin: 96% 64%;
+}
+
+.znacka img {
+    height: 1.4em;
+    margin-left: .16em;
+    vertical-align: -.33em;
+}
+
+@media (max-width: 760px) {
+    .uvod::before,
+    .projekty::before {
+        background-position: 78% 70%;
+    }
+}
