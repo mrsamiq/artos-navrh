@@ -370,24 +370,25 @@ a {
     stroke-linejoin: round;
 }
 
+.nadpis-nuo {
+    line-height: 1;
+}
+
+.nadpis-nuo a {
+    display: inline-block;
+}
+
+.nadpis-nuo img {
+    display: block;
+    width: auto;
+    height: 1.05em;
+}
+
 .znacka {
-    margin: -5px 0 0;
+    margin: 20px 0 0;
     font-size: clamp(18px, 1.5vw, 21px);
     color: var(--text);
     text-wrap: pretty;
-}
-
-.znacka a {
-    margin: 0 -8px;
-    padding: 14px 8px;
-}
-
-.znacka img {
-    display: inline-block;
-    width: 134px;
-    height: auto;
-    margin-left: .35em;
-    vertical-align: -3px;
 }
 
 .operatori {
@@ -419,7 +420,7 @@ a {
 }
 
 .operatori a:hover,
-.znacka a:hover {
+.nadpis-nuo a:hover {
     opacity: .7;
 }
 
@@ -429,7 +430,7 @@ a {
 }
 
 .operatori img,
-.znacka img {
+.nadpis-nuo img {
     filter: brightness(0) saturate(100%) invert(11%) sepia(64%) saturate(914%) hue-rotate(174deg) brightness(95%) contrast(94%);
 }
 
@@ -573,8 +574,8 @@ a {
         margin-top: 18px;
     }
 
-    .znacka img {
-        width: 112px;
+    .nadpis-nuo img {
+        height: 1.3em;
     }
 
     .operatori img {
